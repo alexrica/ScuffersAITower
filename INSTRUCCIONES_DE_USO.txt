@@ -1,0 +1,76 @@
+=========================================================
+GUÍA DE INSTALACIÓN Y USO: SCUFFERS AI OPS CONTROL TOWER
+=========================================================
+
+Esta aplicación es una Torre de Control operativa que ayuda a 
+gestionar operaciones, soporte e inventario durante lanzamientos 
+(drops) de alta demanda. 
+
+REQUISITOS PREVIOS (Para ambos sistemas)
+---------------------------------------
+Debes tener instalado Python en tu ordenador. 
+Si no lo tienes, descárgalo e instálalo desde: https://www.python.org/downloads/
+* IMPORTANTE EN WINDOWS: Durante la instalación de Python, asegúrate de 
+  marcar la casilla inferior que dice "Add Python to PATH" antes de darle a "Install Now".
+
+=========================================================
+INSTRUCCIONES PARA WINDOWS
+=========================================================
+
+Forma 1: Automática (Recomendada)
+1. Abre la carpeta "scuffers_ai_ops" en el explorador de archivos.
+2. Haz doble clic en el archivo llamado "run_scuffers_ai_ops.bat".
+3. Se abrirá una ventana negra (consola) que instalará todo automáticamente 
+   y abrirá la aplicación en tu navegador de internet.
+
+Forma 2: Manual
+1. Abre la consola ("Símbolo del sistema" o "PowerShell").
+2. Navega hasta la carpeta del proyecto usando el comando `cd`:
+   cd ruta\a\la\carpeta\scuffers_ai_ops
+3. Instala los requisitos:
+   pip install -r requirements.txt
+4. Lanza la aplicación:
+   streamlit run app.py
+5. Tu navegador se abrirá automáticamente en http://localhost:8501
+
+=========================================================
+INSTRUCCIONES PARA MAC (o Linux)
+=========================================================
+
+En Mac todo se ejecuta a través de la Terminal.
+
+1. Abre la aplicación "Terminal" (puedes buscarla en Spotlight con Cmd + Espacio).
+2. Navega hasta la carpeta del proyecto usando el comando `cd`. Por ejemplo, 
+   si la carpeta está en tu escritorio:
+   cd ~/Desktop/scuffers_ai_ops
+3. (Opcional pero recomendado) Crea y activa un entorno virtual para no 
+   ensuciar tu sistema:
+   python3 -m venv venv
+   source venv/bin/activate
+4. Instala las dependencias necesarias:
+   pip install -r requirements.txt
+5. Lanza la aplicación:
+   streamlit run app.py
+6. Tu navegador se abrirá automáticamente en la dirección http://localhost:8501
+
+=========================================================
+NOTAS ADICIONALES (Opcional - Claves de IA)
+=========================================================
+El programa funciona perfectamente de forma local y sin internet usando 
+reglas matemáticas. Sin embargo, para que los textos y resúmenes estén 
+mejor redactados, puedes conectarlo a la Inteligencia Artificial.
+
+Si tienes una API Key de OpenAI (ChatGPT) o Anthropic (Claude), puedes 
+configurarla en tu consola ANTES de ejecutar el comando "streamlit run app.py":
+
+En Mac:
+export OPENAI_API_KEY="tu_clave_aqui"
+streamlit run app.py
+
+En Windows (PowerShell):
+$env:OPENAI_API_KEY="tu_clave_aqui"
+streamlit run app.py
+
+En Windows (CMD normal):
+set OPENAI_API_KEY="tu_clave_aqui"
+streamlit run app.py
